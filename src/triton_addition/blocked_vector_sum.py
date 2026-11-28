@@ -3,7 +3,7 @@ import triton
 import triton.language as tl
 
 @triton.jit
-def blocked_vector_sum_kernel(a_ptr,b_ptr,out_ptr,block_size:int,n_elements:int):
+def blocked_vector_sum_kernel(a_ptr,b_ptr,out_ptr,block_size:tl.constexpr,n_elements:int):
 
     pid = tl.program_id(axis = 0)
     offsets = pid * block_size + tl.arange(0,block_size)
